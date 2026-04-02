@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* IPL Dark Theme */
+    --background: 0.09 0.025 265;
+    --foreground: 0.97 0.005 260;
+    --card: 0.12 0.03 265;
+    --card-foreground: 0.97 0.005 260;
+    --popover: 0.14 0.03 265;
+    --popover-foreground: 0.97 0.005 260;
+
+    /* Gold primary */
+    --primary: 0.82 0.17 85;
+    --primary-foreground: 0.09 0.025 265;
+
+    /* Royal Blue secondary */
+    --secondary: 0.3 0.1 265;
+    --secondary-foreground: 0.97 0.005 260;
+
+    /* Muted */
+    --muted: 0.18 0.03 265;
+    --muted-foreground: 0.65 0.02 260;
+
+    /* Purple accent */
+    --accent: 0.42 0.22 295;
+    --accent-foreground: 0.97 0.005 260;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.22 0.04 265;
+    --input: 0.18 0.04 265;
+    --ring: 0.82 0.17 85;
+
+    --chart-1: 0.82 0.17 85;
+    --chart-2: 0.488 0.243 264.376;
+    --chart-3: 0.42 0.22 295;
+    --chart-4: 0.696 0.17 162.48;
+    --chart-5: 0.645 0.246 16.439;
+
+    --sidebar: 0.1 0.025 265;
+    --sidebar-foreground: 0.97 0.005 260;
+    --sidebar-primary: 0.82 0.17 85;
+    --sidebar-primary-foreground: 0.09 0.025 265;
+    --sidebar-accent: 0.18 0.03 265;
+    --sidebar-accent-foreground: 0.97 0.005 260;
+    --sidebar-border: 0.22 0.04 265;
+    --sidebar-ring: 0.82 0.17 85;
+
+    /* IPL custom vars */
+    --ipl-bg: #070b16;
+    --ipl-card: #0f172a;
+    --ipl-gold: #ffd700;
+    --ipl-gold-dim: rgba(255, 215, 0, 0.15);
+    --ipl-blue: #1a3a8f;
+    --ipl-blue-glow: rgba(59, 130, 246, 0.2);
+    --ipl-purple: #7c3aed;
+    --ipl-purple-glow: rgba(124, 58, 237, 0.2);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(160deg, #060a14 0%, #0b1224 100%);
+    min-height: 100vh;
+    font-family: "Satoshi", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  .gold-glow {
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.12), inset 0 0 24px
+      rgba(255, 215, 0, 0.03);
+  }
+
+  .blue-glow {
+    border: 1px solid rgba(26, 58, 143, 0.5);
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.15);
+  }
+
+  .purple-glow {
+    border: 1px solid rgba(124, 58, 237, 0.4);
+    box-shadow: 0 0 16px rgba(124, 58, 237, 0.15);
+  }
+
+  .ipl-card {
+    background: #0f172a;
+    border-radius: 12px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px
+      rgba(255, 255, 255, 0.03);
+  }
+
+  .ipl-card:hover {
+    border-color: rgba(255, 215, 0, 0.3);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 215, 0, 0.08);
+  }
+
+  .ipl-input {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    color: #fff;
+  }
+
+  .ipl-input:focus {
+    border-color: rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.15);
+    outline: none;
+  }
+
+  .leaderboard-rank1 {
+    background: linear-gradient(
+      135deg,
+      rgba(58, 47, 18, 0.8) 0%,
+      rgba(42, 35, 10, 0.6) 100%
+    );
+    border-color: rgba(255, 215, 0, 0.5);
+  }
+
+  .score-cell-active {
+    background: rgba(255, 215, 0, 0.08);
+    border-color: rgba(255, 215, 0, 0.4);
+  }
+}
