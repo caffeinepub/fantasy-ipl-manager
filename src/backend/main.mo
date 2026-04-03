@@ -61,6 +61,10 @@ persistent actor FantasyIPL {
     [m1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
   };
 
+  func m1m2Scores(m1 : Int, m2 : Int) : [Int] {
+    [m1, m2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  };
+
   func addPlayerToTeam(teamId : Text, playerId : Text) {
     switch (teams.get(teamId)) {
       case (?team) {
@@ -120,70 +124,70 @@ persistent actor FantasyIPL {
       teams.put(tid, { id = tid; name = tname; playerIds = [] });
     };
 
-    // MDRE - Total: 188
-    seedPlayerWithScores(genPlayerId(), "Abhishek",  "SRH", "MDRE", m1Scores(17));
+    // MDRE
+    seedPlayerWithScores(genPlayerId(), "Abhishek",  "SRH", "MDRE", m1m2Scores(17, 103));
     seedPlayerWithScores(genPlayerId(), "Patidar",   "RCB", "MDRE", m1Scores(71));
     seedPlayerWithScores(genPlayerId(), "Rashid",    "GT",  "MDRE", m1Scores(52));
     seedPlayerWithScores(genPlayerId(), "Siraj",     "GT",  "MDRE", m1Scores(10));
-    seedPlayerWithScores(genPlayerId(), "C. Green",  "KKR", "MDRE", m1Scores(38));
+    seedPlayerWithScores(genPlayerId(), "C. Green",  "KKR", "MDRE", m1m2Scores(38, 14));
 
-    // HJCI - Total: 114
+    // HJCI
     seedPlayerWithScores(genPlayerId(), "Sudarshan", "GT",  "HJCI", m1Scores(25));
     seedPlayerWithScores(genPlayerId(), "Suryo",     "MI",  "HJCI", m1Scores(32));
     seedPlayerWithScores(genPlayerId(), "Axar",      "DC",  "HJCI", m1Scores(52));
     seedPlayerWithScores(genPlayerId(), "Noor",      "CSK", "HJCI", m1Scores(5));
     seedPlayerWithScores(genPlayerId(), "K. Pandya", "RCB", "HJCI", m1Scores(0));
 
-    // PUH - Total: 323
+    // PUH
     seedPlayerWithScores(genPlayerId(), "Surayvanshi",  "RR",  "PUH", m1Scores(116));
     seedPlayerWithScores(genPlayerId(), "Tilak",         "MI",  "PUH", m1Scores(58));
     seedPlayerWithScores(genPlayerId(), "P. Arya",       "PK",  "PUH", m1Scores(17));
     seedPlayerWithScores(genPlayerId(), "Arshdeep",      "PK",  "PUH", m1Scores(27));
-    seedPlayerWithScores(genPlayerId(), "Raghuvanshi",   "KKR", "PUH", m1Scores(105));
+    seedPlayerWithScores(genPlayerId(), "Raghuvanshi",   "KKR", "PUH", m1m2Scores(105, 106));
 
-    // MEH - Total: 291
+    // MEH
     seedPlayerWithScores(genPlayerId(), "Jaishwal",  "RR",  "MEH", m1Scores(72));
-    seedPlayerWithScores(genPlayerId(), "T. Head",   "SRH", "MEH", m1Scores(23));
-    seedPlayerWithScores(genPlayerId(), "Narine",    "KKR", "MEH", m1Scores(38));
-    seedPlayerWithScores(genPlayerId(), "Klassen",   "SRH", "MEH", m1Scores(71));
-    seedPlayerWithScores(genPlayerId(), "F. Allen",  "KKR", "MEH", m1Scores(87));
+    seedPlayerWithScores(genPlayerId(), "T. Head",   "SRH", "MEH", m1m2Scores(23, 102));
+    seedPlayerWithScores(genPlayerId(), "Narine",    "KKR", "MEH", m1m2Scores(38, 34));
+    seedPlayerWithScores(genPlayerId(), "Klassen",   "SRH", "MEH", m1m2Scores(71, 88));
+    seedPlayerWithScores(genPlayerId(), "F. Allen",  "KKR", "MEH", m1m2Scores(87, 64));
 
-    // HDR - Total: 216
+    // HDR
     seedPlayerWithScores(genPlayerId(), "Kohli",       "RCB", "HDR", m1Scores(145));
     seedPlayerWithScores(genPlayerId(), "Gaikwad",     "CSK", "HDR", m1Scores(10));
     seedPlayerWithScores(genPlayerId(), "Pant",        "LSG", "HDR", m1Scores(23));
-    seedPlayerWithScores(genPlayerId(), "Chakarvati",  "KKR", "HDR", m1Scores(5));
+    seedPlayerWithScores(genPlayerId(), "Chakarvati",  "KKR", "HDR", m1m2Scores(5, 15));
     seedPlayerWithScores(genPlayerId(), "Nitish Rana", "DC",  "HDR", m1Scores(33));
 
-    // NIF - Total: 190
+    // NIF
     seedPlayerWithScores(genPlayerId(), "Samson",  "CSK", "NIF", m1Scores(14));
     seedPlayerWithScores(genPlayerId(), "Salt",    "RCB", "NIF", m1Scores(48));
     seedPlayerWithScores(genPlayerId(), "Hardik",  "MI",  "NIF", m1Scores(77));
     seedPlayerWithScores(genPlayerId(), "Shami",   "LSG", "NIF", m1Scores(49));
     seedPlayerWithScores(genPlayerId(), "Stoinis", "PK",  "NIF", m1Scores(2));
 
-    // MYD - Total: 154
+    // MYD
     seedPlayerWithScores(genPlayerId(), "S. Iyer",   "PK",  "MYD", m1Scores(46));
     seedPlayerWithScores(genPlayerId(), "Bumrah",    "MI",  "MYD", m1Scores(7));
     seedPlayerWithScores(genPlayerId(), "Pooran",    "LSG", "MYD", m1Scores(16));
     seedPlayerWithScores(genPlayerId(), "R. Jadeja", "RR",  "MYD", m1Scores(85));
     seedPlayerWithScores(genPlayerId(), "D. Brevis", "CSK", "MYD", m1Scores(0));
 
-    // PRRR - Total: 403
+    // PRRR
     seedPlayerWithScores(genPlayerId(), "Gill",     "GT",  "PRRR", m1Scores(89));
     seedPlayerWithScores(genPlayerId(), "Rohit",    "MI",  "PRRR", m1Scores(160));
     seedPlayerWithScores(genPlayerId(), "Markram",  "LSG", "PRRR", m1Scores(27));
     seedPlayerWithScores(genPlayerId(), "Mahtre",   "CSK", "PRRR", m1Scores(2));
-    seedPlayerWithScores(genPlayerId(), "Rahane",   "KKR", "PRRR", m1Scores(125));
+    seedPlayerWithScores(genPlayerId(), "Rahane",   "KKR", "PRRR", m1m2Scores(125, 20));
 
-    // BAY - Total: 411
-    seedPlayerWithScores(genPlayerId(), "I. Kishan", "SRH", "BAY", m1Scores(164));
+    // BAY
+    seedPlayerWithScores(genPlayerId(), "I. Kishan", "SRH", "BAY", m1m2Scores(164, 46));
     seedPlayerWithScores(genPlayerId(), "Buttler",   "GT",  "BAY", m1Scores(78));
     seedPlayerWithScores(genPlayerId(), "P. Singh",  "PK",  "BAY", m1Scores(77));
     seedPlayerWithScores(genPlayerId(), "Boult",     "MI",  "BAY", m1Scores(11));
     seedPlayerWithScores(genPlayerId(), "Stubb",     "DC",  "BAY", m1Scores(81));
 
-    // VAJ - Total: 133
+    // VAJ
     seedPlayerWithScores(genPlayerId(), "K.L. Rahul", "DC",  "VAJ", m1Scores(10));
     seedPlayerWithScores(genPlayerId(), "M. Marsh",   "LSG", "VAJ", m1Scores(69));
     seedPlayerWithScores(genPlayerId(), "Parag",      "RR",  "VAJ", m1Scores(28));

@@ -3,14 +3,13 @@ import { INITIAL_PLAYERS, INITIAL_TEAMS } from "../data/initialData";
 import type { Player, Team } from "../types/fantasy";
 import { useActor } from "./useActor";
 
-const LS_TEAMS_KEY = "fantasy_ipl_teams";
-const LS_PLAYERS_KEY = "fantasy_ipl_players";
+const LS_TEAMS_KEY = "fantasy_ipl_teams_v2";
+const LS_PLAYERS_KEY = "fantasy_ipl_players_v2";
 
 function loadFromLS<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return fallback;
-    // Parse with bigint revival for scores
     return JSON.parse(raw, (k, v) => {
       if (k === "scores" && Array.isArray(v)) {
         return v.map((s: string | number) => BigInt(s));
@@ -55,7 +54,7 @@ export function useFantasyData() {
     saveToLS(LS_PLAYERS_KEY, players);
   }, [players]);
 
-  // Attempt backend sync on actor ready
+  // Always fetch from backend on actor ready — backend is source of truth
   useEffect(() => {
     if (!actor || actorFetching || bootstrapped.current) return;
     bootstrapped.current = true;
@@ -71,10 +70,11 @@ export function useFantasyData() {
           setTeams(backendTeams);
         }
         if (backendPlayers && backendPlayers.length > 0) {
+          // Always use backend data — it is authoritative
           setPlayers(backendPlayers);
         }
       } catch {
-        // Backend not seeded yet or unavailable - use localStorage data
+        // Backend unavailable — fall back to initialData already loaded
       } finally {
         setIsLoading(false);
       }
@@ -179,7 +179,6 @@ export function useFantasyData() {
           p.id === id ? { ...p, name, iplTeam, fantasyTeamId } : p,
         ),
       );
-      // Update team playerIds if fantasyTeamId changed
       const oldPlayer = players.find((p) => p.id === id);
       if (oldPlayer && oldPlayer.fantasyTeamId !== fantasyTeamId) {
         setTeams((prev) =>
@@ -261,7 +260,6 @@ export function useFantasyData() {
     [actor],
   );
 
-  // Derived: team total score
   const getTeamScore = useCallback(
     (teamId: string): number => {
       const teamPlayers = players.filter((p) => p.fantasyTeamId === teamId);
